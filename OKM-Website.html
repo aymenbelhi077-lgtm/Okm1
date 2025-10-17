@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKM Metal Detectors - الصفحة الرئيسية</title>
+<style>
+:root {
+  --primary-color: #1a1a1a;
+  --secondary-color: #f1c40f;
+  --card-background: #ffffff;
+  --font-family: 'Tajawal', sans-serif;
+}
+
+body {
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 0;
+  background: url('images/background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--primary-color);
+}
+
+header {
+  background-color: rgba(26, 26, 26, 0.85);
+  color: #ffffff;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+header img { width: 150px; }
+header h1 { margin: 10px 0 0 0; font-size: 24px; }
+
+/* لغة الموقع */
+.language-selector {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: #f1c40f;
+  color: #000;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* البانر */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px;
+  background-color: rgba(241, 196, 15, 0.85);
+  color: #ffffff;
+  border-radius: 12px;
+  margin: 20px;
+}
+.hero img { width: 50%; border-radius: 10px; }
+
+/* المنتجات */
+.products {
+  display: flex;
+  justify-content: space-around;
+  padding: 40px;
+  margin: 20px;
+}
+.product-card {
+  background-color: rgba(255,255,255,0.9);
+  width: 30%;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.product-card img { width: 100%; border-radius: 10px; }
+
+/* الفوتر */
+footer {
+  background-color: rgba(26, 26, 26, 0.85);
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+/* خانة البحث ونتائج البحث */
+.search-box {
+  display: inline-block;
+  margin-top: 10px;
+  position: relative;
+}
+.search-box input {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: none;
+  width: 150px;
+}
+.search-box button {
+  padding: 5px 10px;
+  background-color: var(--secondary-color);
+  color: #000;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#sort-select {
+  margin-left:10px;
+  padding:5px;
+  border-radius:5px;
+  border:none;
+  cursor:pointer;
+}
+
+/* تصميم بطاقات البحث */
+#search-results div.product-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+#search-results div.product-card:hover {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transform: translateY(-2px);
+}
+#search-results div.product-card img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+#search-results div.product-card .info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+#search-results div.product-card .info .name {
+  font-weight: bold;
+}
+#search-results div.product-card .info .desc {
+  font-size: 12px;
+  color: #555;
+}
+#search-results div.product-card .info .price {
+  font-size: 12px;
+  color: #000;
+  margin-top: 3px;
+}
+#search-results div.product-card .info a {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 8px;
+  background-color: #f1c40f;
+  color: #000;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 12px;
+  width: fit-content;
+}
+
+/* عداد النتائج */
+#search-results-count {
+  font-size: 12px;
+  color: #333;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+/* اقتراحات البحث */
+#search-suggestions div:hover {
+  background-color: #f1c40f;
+  color: #000;
+}
+
+/* تصميم متجاوب */
+@media (max-width: 600px) {
+  #search-results div.product-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #search-results div.product-card img {
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+  }
+  .products { flex-direction: column; align-items: center; }
+  .product-card { width: 80%; margin-bottom: 20px; }
+  .hero { flex-direction: column; text-align: center; }
+  .hero img { width: 80%; margin-top: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- اختيار اللغة -->
+<select class="language-selector" onchange="changeLanguage(this.value)">
+  <option value="ar">العربية</option>
+  <option value="en">English</option>
+  <option value="de">Deutsch</option>
+</select>
+
+<!-- الهيدر مع خانة البحث -->
+<header>
+  <img src="images/logo.png" alt="شعار OKM Metal Detectors">
+  <h1 id="title">OKM Metal Detectors</h1>
+  
+  <div class="search-box">
+    <input type="text" id="search-input" placeholder="ابحث عن منتج...">
+    <button onclick="searchProduct()">بحث</button>
+    <select id="sort-select" onchange="searchProduct()">
+      <option value="name-asc">الاسم A-Z</option>
+      <option value="name-desc">الاسم Z-A</option>
+      <option value="price-asc">السعر من الأقل للأعلى</option>
+      <option value="price-desc">السعر من الأعلى للأقل</option>
+    </select>
+    <div id="search-suggestions" style="display:none;"></div>
+    <div id="search-results" style="display:none;">
+      <div id="search-results-count"></div>
+    </div>
+  </div>
+</header>
+
+<!-- البانر -->
+<section class="hero">
+  <div>
+    <h2 id="hero-title">أحدث أجهزة كشف الأرض ثلاثية الأبعاد</h2>
+    <p id="hero-text">دقة عالية، تصميم متين، وبرمجيات ألمانية متطورة لاكتشاف الكنوز والمعادن.</p>
+    <button id="hero-btn">اتصل الآن</button>
+  </div>
+  <div>
+    <img src="images/exp6000.jpg" alt="جهاز OKM eXp 6000">
+  </div>
+</section>
+
+<!-- المنتجات -->
+<section class="products">
+  <div class="product-card">
+    <img src="images/exp700.jpg" alt="جهاز OKM eXp 7000">
+    <h3 id="prod1-title">OKM eXp 7000</h3>
+    <p id="prod1-text">جهاز كشف الأرض ثلاثي الأبعاد مع 8 أوضاع تشغيل وعمق كشف يصل إلى 25 متر.</p>
+    <p id="prod1-price">السعر: €34,500</p>
+  </div>
+  <div class="product-card">
+    <img src="images/fusion.jpg" alt="جهاز OKM Fusion Professional">
+    <h3 id="prod2-title">OKM Fusion Professional</h3>
+    <p id="prod2-text">جهاز كشف الأرض ثلاثي الأبعاد للمبتدئين مع واجهة سهلة الاستخدام وعمق كشف يصل إلى 21 متر.</p>
+    <p id="prod2-price">السعر: €10,154</p>
+  </div>
+</section>
+
+<footer>
+  <p id="footer-text">© 2025 OKM Metal Detectors. جميع الحقوق محفوظة.</p>
+</footer>
+
+<script>
+// الترجمة بين اللغات
+const translations = {
+  en: {
+    title: "OKM Metal Detectors",
+    heroTitle: "Latest 3D Ground Detection Devices",
+    heroText: "High precision, durable design, and advanced German software for treasure and metal detection.",
+    heroBtn: "Contact Now",
+    prod1Title: "OKM eXp 7000",
+    prod1Text: "3D ground detection device with 8 operation modes and detection depth up to 25 meters.",
+    prod1Price: "Price: €34,500",
+    prod2Title: "OKM Fusion Professional",
+    prod2Text: "3D ground detection device for beginners with easy-to-use interface and detection depth up to 21 meters.",
+    prod2Price: "Price: €10,154",
+    footerText: "© 2025 OKM Metal Detectors. All rights reserved."
+  },
+  de: {
+    title: "OKM Metalldetektoren",
+    heroTitle: "Neueste 3D Boden-Detektionsgeräte",
+    heroText: "Hohe Präzision, robustes Design und fortschrittliche deutsche Software zur Schatz- und Metallortung.",
+    heroBtn: "Jetzt Kontaktieren",
+    prod1Title: "OKM eXp 7000",
+    prod1Text: "3D-Bodendetektionsgerät mit 8 Betriebsmodi und einer Erkennungstiefe von bis zu 25 Metern.",
+    prod1Price: "Preis: €34,500",
+    prod2Title: "OKM Fusion Professional",
+    prod2Text: "3D-Bodendetektionsgerät für Anfänger mit benutzerfreundlicher Oberfläche und Erkennungstiefe bis zu 21 Metern.",
+    prod2Price: "Preis: €10,154",
+    footerText: "© 2025 OKM Metalldetektoren. Alle Rechte vorbehalten."
+  },
+  ar: {
+    title: "OKM Metal Detectors",
+    heroTitle: "أحدث أجهزة كشف الأرض ثلاثية الأبعاد",
+    heroText: "دقة عالية، تصميم متين، وبرمجيات ألمانية متطورة لاكتشاف الكنوز والمعادن.",
+    heroBtn: "اتصل الآن",
+    prod1Title: "OKM eXp 7000",
+    prod1Text: "جهاز كشف الأرض ثلاثي الأبعاد مع 8 أوضاع تشغيل وعمق كشف يصل إلى 25 متر.",
+    prod1Price: "السعر: €34,500",
+    prod2Title: "OKM Fusion Professional",
+    prod2Text: "جهاز كشف الأرض ثلاثي الأبعاد للمبتدئين مع واجهة سهلة الاستخدام وعمق كشف يصل إلى 21 متر.",
+    prod2Price: "السعر: €10,154",
+    footerText: "© 2025 OKM Metal Detectors. جميع الحقوق محفوظة."
+  }
+};
+
+// بيانات المنتجات مع السعر رقميًا للفرز
+const productTranslations = {
+  ar: [
+    {name: "OKM eXp 7000", description: "جهاز كشف الأرض ثلاثي الأبعاد مع 8 أوضاع تشغيل وعمق كشف يصل إلى 25 متر.", img: "images/exp7000.jpg", link: "#", price: 34500},
+    {name: "OKM Fusion Professional", description: "جهاز كشف الأرض ثلاثي الأبعاد للمبتدئين مع واجهة سهلة الاستخدام وعمق كشف يصل إلى 21 متر.", img: "images/fusion.jpg", link: "#", price: 10154}
+  ],
+  en: [
+    {name: "OKM eXp 7000", description: "3D ground detection device with 8 operation modes and detection depth up to 25 meters.", img: "images/exp7000.jpg", link: "#", price: 34500},
+    {name: "OKM Fusion Professional", description: "3D ground detection device for beginners with easy-to-use interface and detection depth up to 21 meters.", img: "images/fusion.jpg", link: "#", price: 10154}
+  ],
+  de: [
+    {name: "OKM eXp 7000", description: "3D-Bodendetektionsgerät mit 8 Betriebsmodi und einer Erkennungstiefe von bis zu 25 Metern.", img: "images/exp7000.jpg", link: "#", price: 34500},
+    {name: "OKM Fusion Professional", description: "3D-Bodendetektionsgerät für Anfänger mit benutzerfreundlicher Oberfläche und Erkennungstiefe bis zu 21 Metern.", img: "images/fusion.jpg", link: "#", price: 10154}
+  ]
+};
+
+let currentLang = 'ar';
+
+// تغيير اللغة
+function changeLanguage(lang) {
+  currentLang
